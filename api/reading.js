@@ -20,10 +20,11 @@ export default async function handler(req, res) {
         'x-api-key': process.env.ANTHROPIC_API_KEY,
         'anthropic-version': '2023-06-01'
       },
-      body: JSON.stringify(req.body)
+      body: JSON.stringify({ ...req.body, model: 'claude-sonnet-5-5', max_tokens: Math.max(req.body?.max_tokens || 0, 1500) }),
     });
 
     const data = await response.json();
+    if (Array.isArray(data.content)) data.content = data.content.filter(b => b.type === 'text');
     res.status(response.status).json(data);
 
   } catch (err) {
