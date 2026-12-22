@@ -29,7 +29,7 @@
   textarea:focus{border-color:var(--accent);box-shadow:0 0 12px var(--glow);}
   textarea::placeholder{color:var(--text-muted);}
   .cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
-  .card-slot{aspect-ratio:2/3;background:var(--card-bg);border:2px dashed var(--border);border-radius:12px;cursor:pointer;transition:all 0.3s;overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .card-slot{aspect-ratio:3/4;background:var(--card-bg);border:2px dashed var(--border);border-radius:12px;cursor:pointer;transition:all 0.3s;overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;}
   .card-slot.release{border-color:rgba(248,113,113,0.4);}
   .card-slot.attract{border-color:rgba(168,230,207,0.4);}
   .card-slot:hover:not(.revealed){box-shadow:0 0 20px var(--glow);transform:translateY(-3px);}
@@ -37,7 +37,7 @@
   .card-slot.attract:hover:not(.revealed){border-color:rgba(168,230,207,0.8);}
   .card-slot.revealed{cursor:default;}
   .card-slot.reversed .card-img{transform:rotate(180deg);}
-  .card-img{width:100%;height:100%;object-fit:cover;display:block;}
+  .card-img{width:100%;height:100%;object-fit:contain;display:block;}
   .card-name-overlay{position:absolute;top:0;left:0;right:0;background:linear-gradient(rgba(0,0,0,0.75),transparent);padding:6px 5px 14px;font-size:9px;color:rgba(255,255,255,0.9);text-align:center;line-height:1.3;}
   .position-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,0.85));padding:14px 6px 6px;font-size:11px;text-align:center;font-weight:700;letter-spacing:0.05em;}
   .reversed-badge{position:absolute;top:5px;right:5px;background:rgba(248,113,113,0.8);color:white;font-size:8px;padding:2px 5px;border-radius:20px;font-weight:700;z-index:2;}
