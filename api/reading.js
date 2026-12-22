@@ -1,4 +1,4 @@
-const MODEL = 'claude-sonnet-5-5';
+const MODEL = process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5';
 const MAX_CHARS = 6000;
 
 export default async function handler(req, res) {
