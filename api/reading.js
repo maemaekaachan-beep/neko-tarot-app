@@ -1,3 +1,6 @@
+const MODEL = 'claude-sonnet-5-5';
+const MAX_CHARS = 6000;
+
 export default async function handler(req, res) {
   // CORSヘッダー
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -12,6 +15,33 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  // 受け取る中身の形と長さを制限する
+  const body = req.body || {};
+  const { messages, system } = body;
+  const okMessages =
+    Array.isArray(messages) &&
+    messages.length >= 1 &&
+    messages.length <= 10 &&
+    messages.every(
+      (m) =>
+        m &&
+        (m.role === 'user' || m.role === 'assistant') &&
+        typeof m.content === 'string' &&
+        m.content.length <= MAX_CHARS
+    );
+  if (!okMessages) {
+    return res.status(400).json({ error: 'Bad request' });
+  }
+
+  const payload = {
+    model: MODEL,
+    max_tokens: Math.min(Math.max(Number(body.max_tokens) || 0, 1500), 4000),
+    messages,
+  };
+  if (typeof system === 'string' && system.length <= MAX_CHARS) {
+    payload.system = system;
+  }
+
   try {
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
@@ -20,7 +50,7 @@ export default async function handler(req, res) {
         'x-api-key': process.env.ANTHROPIC_API_KEY,
         'anthropic-version': '2023-06-01'
       },
-      body: JSON.stringify({ ...req.body, model: 'claude-sonnet-5-5', max_tokens: Math.max(req.body?.max_tokens || 0, 1500) }),
+      body: JSON.stringify(payload),
     });
 
     const data = await response.json();
