@@ -31,7 +31,7 @@
 
   /* カード */
   .card-area{display:flex;justify-content:center;margin-bottom:16px;}
-  .card-slot{width:160px;aspect-ratio:2/3;background:var(--card-bg);border:2px dashed var(--border);border-radius:14px;cursor:pointer;transition:all 0.3s;overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .card-slot{width:160px;aspect-ratio:4/5;background:var(--card-bg);border:2px dashed var(--border);border-radius:14px;cursor:pointer;transition:all 0.3s;overflow:hidden;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;}
   .card-slot:hover:not(.revealed){border-color:var(--accent);box-shadow:0 0 24px var(--glow);transform:translateY(-4px) scale(1.02);}
   .card-slot.revealed{border:2px solid var(--border);cursor:default;}
   .card-slot.reversed .card-img{transform:rotate(180deg);}
