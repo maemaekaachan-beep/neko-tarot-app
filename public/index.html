@@ -276,7 +276,7 @@ function revealCard(index){
   if(pos.highlight) slot.classList.add('highlight');
   setTimeout(() => slot.classList.remove('just-revealed'), 500);
 
-  const labelColor = pos.highlight ? 'var(--accent2)' : 'var(--accent)';
+  const labelColor = pos.highlight ? '#f5d76e' : '#e8b4f8';
   const nameEscaped = card.name.replace(/'/g, "\\'");
   slot.innerHTML = `
     ${card.reversed ? '<div class="reversed-badge">逆位置</div>' : ''}
@@ -324,7 +324,7 @@ async function getAIReading(){
   aiResult.classList.add('show');
   aiReading.innerHTML = `<div class="loading"><span class="loading-cats">${N.emoji} 🔮 🌙</span>${N.name}が星を読んでいる${N.loadingSuffix}</div>`;
   const cardInfo = drawnCards.map((card, i) =>
-    `・${currentPositions[i].label}：【${card.name}${card.reversed ? '（逆位置）' : ''}】`
+    `・${currentPositions[i].label}：【${card.name}${card.reversed ? '（逆位置）' : ''}】${cardNote(DECK,card.name)}`
   ).join('\n');
 
   const prompt = `あなたは${DECK.label}占い師の「${N.name}」です。

@@ -161,7 +161,7 @@ async function getAIReading(){
 ${question||'（入力なし：今のあなたへのメッセージをお願いします）'}
 
 【引いたカード】
-【${drawnCard.name}${drawnCard.reversed?'（逆位置）':''}】
+【${drawnCard.name}${drawnCard.reversed?'（逆位置）':''}】${cardNote(DECK,drawnCard.name)}
 
 このカードが今のあなたに伝えたいメッセージを、200〜250文字程度で温かく具体的に伝えてください。最後に「${N.name}からひとこと」として短い一言を添えてください。`;
   try{

@@ -90,7 +90,7 @@
 
   /* デッキ切り替え */
    
-  .deck-switcher{display:flex;gap:10px;margin-bottom:8px;}
+  .deck-switcher{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;}
   .deck-option{flex:1;background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;transition:all 0.25s;}
   .deck-option:hover{border-color:var(--accent);}
   .deck-option.active{border-color:var(--accent);box-shadow:0 0 16px var(--glow);background:rgba(91,70,144,0.08);}
@@ -136,6 +136,11 @@
       <span class="deck-option-emoji">⛩️</span>
       <div class="deck-option-label">和風タロット</div>
       <div class="deck-option-desc">四霊獣と占う</div>
+    </div>
+    <div class="deck-option" id="deckOptionUtsuro" onclick="selectDeck('utsuro')">
+      <span class="deck-option-emoji">🌑</span>
+      <div class="deck-option-label">うつろタロット</div>
+      <div class="deck-option-desc">うつろと占う</div>
     </div>
   </div>
 
@@ -243,6 +248,7 @@ function updateDeckSwitcherUI(key){
   document.getElementById('deckOptionCat').classList.toggle('active', key==='cat');
   document.getElementById('deckOptionAnimal').classList.toggle('active', key==='animal');
   document.getElementById('deckOptionWafu').classList.toggle('active', key==='wafu');
+  document.getElementById('deckOptionUtsuro').classList.toggle('active', key==='utsuro');
 }
 updateDeckSwitcherUI(getCurrentDeck().key);
 </script>

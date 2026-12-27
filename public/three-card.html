@@ -151,7 +151,7 @@ async function getAIReading(){
   const btnAI=document.getElementById('btnAI');const aiResult=document.getElementById('aiResult');const aiReading=document.getElementById('aiReading');const errorMsg=document.getElementById('errorMsg');
   errorMsg.classList.remove('show');btnAI.disabled=true;aiResult.classList.add('show');
   aiReading.innerHTML=`<div class="loading"><span class="loading-cats">${N.emoji} 🔮 🌙</span>${N.name}が星を読んでいる${N.loadingSuffix}</div>`;
-  const cardInfo=drawnCards.map((card,i)=>`・${POSITIONS[i].label}：【${card.name}${card.reversed?'（逆位置）':''}】`).join('\n');
+  const cardInfo=drawnCards.map((card,i)=>`・${POSITIONS[i].label}：【${card.name}${card.reversed?'（逆位置）':''}】${cardNote(DECK,card.name)}`).join('\n');
   const prompt=`あなたは${DECK.label}占い師の「${N.name}」です。${N.styleInstruction}
 
 【ご質問】${question||'（質問なし）'}
